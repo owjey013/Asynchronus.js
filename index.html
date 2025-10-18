@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asynchronous Programming Exercises</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 32px;
+            background: #f9fcfb;
+            color: #1e2e2e;
+            line-height: 1.6;
+        }
+
+        section {
+            margin-bottom: 32px;
+            padding: 20px 24px;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(30, 80, 60, 0.08);
+            border: none;
+            transition: box-shadow 0.2s;
+        }
+
+        section:hover {
+            box-shadow: 0 4px 16px rgba(30, 80, 60, 0.13);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 32px;
+            color: #2b7a78;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            font-size: 1.15rem;
+            color: #2b7a78;
+            font-weight: 600;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        input {
+            padding: 8px 12px;
+            font-size: 15px;
+            border: 1px solid #b2dfdb;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #edfafa;
+        }
+
+        input:focus {
+            border-color: #2b7a78;
+            background: #d7f2ef;
+        }
+
+        button {
+            padding: 8px 16px;
+            font-size: 15px;
+            border: none;
+            border-radius: 6px;
+            background: #2b7a78;
+            color: #ffffff;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(30, 80, 60, 0.07);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            background: #205e5a;
+            box-shadow: 0 2px 8px rgba(30, 80, 60, 0.13);
+        }
+
+        .out {
+            margin-top: 10px;
+            color: #2f4f4f;
+            font-size: 1rem;
+            min-height: 1.2em;
+        }
+
+        .error {
+            color: #c62828;
+            font-weight: 500;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #546e7a;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+
+    <script defer src="script.js"></script>
+    <script>
+        addEventListener('submit', e => e.preventDefault());
+    </script>
+
+<body>
+    <h1>Asynchronous Programming</h1>
+
+    <section id="p1">
+        <h2>1.) Greetings (reject if empty)</h2>
+        <div class="row">
+            <input id="name1" type="text" placeholder="Enter name" />
+            <button id="btn1">Greet</button>
+        </div>  
+        <div id="out1" class="out"></div>
+    </section>
+
+    <section id="p2">
+        <h2>2) Greet after 5 seconds (reject if empty)</h2>
+        <div class="row">
+            <input id="name2" type="text" placeholder="Enter name" />
+            <button id="btn2">Greet in 5s</button>
+        </div>
+        <div id="out2" class="out"></div>
+    </section>
+
+    <section id="p3">
+        <h2>3) Greet after 7 seconds (reject if empty)</h2>
+        <div class="row">
+            <input id="name3" type="text" placeholder="Enter name" />
+            <button id="btn3">Greet in 7s</button>
+        </div>
+        <div id="out3" class="out"></div>
+    </section>
+
+    <section id="p4">
+        <h2>4) Greet with uppercase (reject if empty)</h2>
+        <div class="row">
+            <input id="name4" type="text" placeholder="Enter name" />
+            <button id="btn4">Greet Uppercase</button>
+        </div>
+        <div id="out4" class="out"></div>
+    </section>
+
+    <section id="p5">
+        <h2>5) Greet uppercase; accept names with at least 5 chars</h2>
+        <div class="row">
+            <input id="name5" type="text" placeholder="Enter name (≥5 chars)" />
+            <button id="btn5">Validate (≥5) & Uppercase</button>
+        </div>
+        <div id="out5" class="out"></div>
+        <div class="note">Rule: reject if empty OR length &lt; 5.</div>
+    </section>
+
+    <section id="p6">
+        <h2>6) Greet reversed; accept only names with fewer than 5 chars</h2>
+        <div class="row">
+            <input id="name6" type="text" placeholder="Enter name (&lt;5 chars)" />
+            <button id="btn6">Validate (&lt;5) & Reverse</button>
+        </div>
+        <div id="out6" class="out"></div>
+    </section>
+
+    <section id="p7">
+        <h2>7) Square an integer (reject if not integer)</h2>
+        <div class="row">
+            <input id="num7" type="text" placeholder="Enter integer" />
+            <button id="btn7">Square</button>
+        </div>
+        <div id="out7" class="out"></div>
+    </section>
+
+    <section id="p8">
+        <h2>8) Cube an integer after 5 seconds (reject if not integer)</h2>
+        <div class="row">
+            <input id="num8" type="text" placeholder="Enter integer" />
+            <button id="btn8">Cube in 5s</button>
+        </div>
+        <div id="out8" class="out"></div>
+    </section>
+
+    <section id="p9">
+        <h2>9) Check between 1 and 10 with 3-attempt lockout</h2>
+        <div class="row">
+            <input id="num9" type="text" placeholder="Enter number 1-10" />
+            <button id="btn9">Validate</button>
+        </div>
+        <div id="out9" class="out"></div>
+    </section>
+
+</body>
+
+</html>
